@@ -1,0 +1,105 @@
+{
+    "summary": {
+        "total_records": 32,
+        "failed_records": 29,
+        "critical_issues": 20,
+        "high_issues": 40,
+        "medium_issues": 6,
+        "low_issues": 0,
+        "overall_quality_score": 87
+    },
+    "rule_results": [
+        {
+            "rule_id": "completeness",
+            "severity": "critical",
+            "failed_count": 10,
+            "failed_record_ids": [
+                "rec_003",
+                "rec_009",
+                "rec_016",
+                "rec_024",
+                "rec_027"
+            ],
+            "suggested_remediation": "Backfill missing required fields from source systems or route for manual review."
+        },
+        {
+            "rule_id": "domain",
+            "severity": "high",
+            "failed_count": 16,
+            "failed_record_ids": [
+                "rec_008",
+                "rec_015",
+                "rec_007",
+                "rec_010",
+                "rec_019",
+                "rec_020",
+                "rec_022",
+                "rec_023"
+            ],
+            "suggested_remediation": "Normalize values to the approved controlled vocabulary."
+        },
+        {
+            "rule_id": "duplicate",
+            "severity": "high",
+            "failed_count": 10,
+            "failed_record_ids": [
+                "rec_029",
+                "rec_001",
+                "rec_031",
+                "rec_032"
+            ],
+            "suggested_remediation": "Deduplicate records using the natural key and preserve the authoritative record."
+        },
+        {
+            "rule_id": "freshness",
+            "severity": "medium",
+            "failed_count": 2,
+            "failed_record_ids": [
+                "rec_011"
+            ],
+            "suggested_remediation": "Refresh records from the latest source data."
+        },
+        {
+            "rule_id": "range",
+            "severity": "high",
+            "failed_count": 12,
+            "failed_record_ids": [
+                "rec_005",
+                "rec_018",
+                "rec_004",
+                "rec_012",
+                "rec_021",
+                "rec_025"
+            ],
+            "suggested_remediation": "Review out-of-range values against source systems and correct invalid entries."
+        },
+        {
+            "rule_id": "schema",
+            "severity": "high",
+            "failed_count": 12,
+            "failed_record_ids": [
+                "rec_016",
+                "rec_006",
+                "rec_017",
+                "rec_028",
+                "rec_029",
+                "rec_013"
+            ],
+            "suggested_remediation": "Correct invalid formats and data types before ingestion."
+        },
+        {
+            "rule_id": "source",
+            "severity": "critical",
+            "failed_count": 4,
+            "failed_record_ids": [
+                "rec_003",
+                "rec_014"
+            ],
+            "suggested_remediation": "Repair or replace invalid source URLs and ensure traceability."
+        }
+    ],
+    "production_readiness": {
+        "decision": "not_ready",
+        "reason": "Critical data quality issues detected that block production use."
+    }
+}

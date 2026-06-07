@@ -1,0 +1,34 @@
+severity,category,record_id,field,invalid_value,expected,description
+Critical,Completeness,rec_003,source_url,,Required field populated,source_url is missing
+Critical,Completeness,rec_009,institution_name,,Required field populated,institution_name is missing
+Critical,Completeness,rec_016,program_id,,Required field populated,program_id is missing
+Critical,Completeness,rec_024,city,,Required field populated,city is missing
+Critical,Completeness,rec_027,program_name,,Required field populated,program_name is missing
+High,Schema,rec_016,program_id,nan,^prog_\d{3}$,Invalid program_id format
+High,Schema,rec_006,duration_months,nine,Numeric value,duration_months must be numeric
+High,Schema,rec_017,tuition_usd,Nineteen thousand,Numeric value,tuition_usd must be numeric
+High,Schema,rec_028,minimum_gpa,two point nine,Numeric value,minimum_gpa must be numeric
+High,Domain,rec_008,stem_eligible,yes,true or false,Invalid boolean value
+High,Domain,rec_015,accepts_international_students,maybe,true or false,Invalid boolean value
+High,Schema,rec_029,last_updated,04/16/2026,YYYY-MM-DD,Invalid date format
+High,Range,rec_005,application_year,3026,2024-2028,Invalid application year
+High,Range,rec_018,application_year,202,2024-2028,Invalid application year
+High,Domain,rec_007,delivery_mode,spaceship,"{'online', 'hybrid', 'in_person'}",Invalid delivery mode
+High,Domain,rec_010,currency,US Dollars,USD,Invalid currency
+High,Domain,rec_019,degree_level,Masters,"{'Doctorate', 'Bachelor', 'Certificate', 'Master'}",Invalid degree level
+High,Domain,rec_020,tuition_period,semesterly,"{'annual', 'total'}",Invalid tuition period
+High,Domain,rec_022,country,USA,United States,Invalid country
+High,Domain,rec_023,state,California,CA,Invalid state
+Critical,Range,rec_004,tuition_usd,-28000.0,0-150000,Negative tuition
+Medium,Range,rec_012,minimum_gpa,4.7,0.0-4.0,Invalid GPA
+High,Range,rec_021,duration_months,-18,1-96,Invalid duration
+High,Range,rec_025,tuition_usd,999999.0,0-150000,Tuition exceeds maximum allowed
+Critical,Source,rec_003,source_url,nan,Valid HTTPS URL,URL must start with https://
+Critical,Source,rec_014,source_url,bast.example.edu/robotics,Valid HTTPS URL,URL must start with https://
+Medium,Schema,rec_013,admissions_email,ai-at-bast.edu,Valid email,Invalid email format
+Medium,Freshness,rec_011,last_updated,2024-01-15,Within last 12 months,Stale record
+Critical,Duplicate,rec_029,record_id,rec_029,Unique record_id,Duplicate record ID
+Critical,Duplicate,rec_029,record_id,rec_029,Unique record_id,Duplicate record ID
+High,Duplicate,rec_001,natural_key,duplicate,Unique institution/program combination,Duplicate natural key
+High,Duplicate,rec_031,natural_key,duplicate,Unique institution/program combination,Duplicate natural key
+High,Duplicate,rec_032,natural_key,duplicate,Unique institution/program combination,Duplicate natural key

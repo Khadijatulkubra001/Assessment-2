@@ -1,0 +1,20 @@
+name: Data Quality Checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality-check:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+
+      - run: pip install pandas
+
+      - run: python data_validation.py
